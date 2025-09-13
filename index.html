@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Webcrumbs Plugin</title>
+    <style>
+      @import url(https://fonts.googleapis.com/css2?family=Lato&display=swap);
+      @import url(https://fonts.googleapis.com/css2?family=Open+Sans&display=swap);
+      @import url(https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined);
+      @import url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css);
+    </style>
+      <style>
+        * {
+          scroll-behavior: smooth;
+        }
+    /* Frosted glass effect behind the text */
+    .frosted-text {
+      position: relative;
+      display: inline-block;
+      color: white;
+      font-weight: 700;
+      font-size: 1.5rem; /* text-2xl */
+      /* backdrop filter needs a background */
+    }
+    .frosted-text::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 0.25rem; /* rounded */
+      z-index: -1;
+    }
+  </style>
+  </head>
+  <body>
+    <div id="portfolio">
+      <div
+        class="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 text-slate-800 font-sans"
+      >
+        <header class="bg-gray-100 bg-opacity-80 backdrop-blur-sm shadow-md">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+              <!-- Portfolio heading with transparent frosted background -->
+              <div class="frosted-text select-none text-black">Portfolio<span class="text-blue-500">.</span></div>
+
+              <!-- Desktop nav -->
+              <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="hover:text-cyan-400 transition"
+                  >About</a
+                >
+                <a href="#education" class="hover:text-cyan-400 transition"
+                  >Education</a
+                >
+                <a href="#projects" class="hover:text-cyan-400 transition"
+                  >Projects</a
+                >
+                <a href="#about" class="hover:text-cyan-400 transition"
+                  >Contact</a
+                >
+              </nav>
+
+              <!-- Hamburger button -->
+              <div class="md:hidden">
+                <button
+                  id="menu-btn"
+                  aria-label="Toggle Menu"
+                  class="focus:outline-none"
+                >
+                  <svg
+                    class="w-8 h-8 text-blue-500"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile menu (hidden by default) -->
+          <nav
+            id="mobile-menu"
+            class="md:hidden hidden px-4 pb-4 space-y-2 bg-gray-100 bg-opacity-80 backdrop-blur-sm"
+          >
+            <a
+              href="#about"
+              class="block py-2 px-3 rounded hover:bg-cyan-500 hover:text-gray-900 transition"
+              >About</a
+            >
+            <a
+              href="#education"
+              class="block py-2 px-3 rounded hover:bg-cyan-500 hover:text-gray-900 transition"
+              >Education</a
+            >
+            <a
+              href="#projects"
+              class="block py-2 px-3 rounded hover:bg-cyan-500 hover:text-gray-900 transition"
+              >Projects</a
+            >
+            <a
+              href="#about"
+              class="block py-2 px-3 rounded hover:bg-cyan-500 hover:text-gray-900 transition"
+              >Contact</a
+            >
+          </nav>
+        </header>
+
+        <script>
+          const menuBtn = document.getElementById("menu-btn");
+          const mobileMenu = document.getElementById("mobile-menu");
+
+          menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+          });
+        </script>
+
+        <header class="relative overflow-hidden">
+          <div
+            class="container mx-auto px-4 py-20 flex flex-col md:flex-row items-center justify-between"
+          >
+            <div class="md:w-1/2 z-10">
+              <h1
+                class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4 animate-fade-in-up"
+              >
+                <span class="text-primary-600">Dwarkaprasad</span> Sulkiya
+              </h1>
+              <h2 class="text-xl md:text-2xl text-slate-600 mb-6">
+                Software Engineer &amp; Web Developer
+              </h2>
+              <p class="text-slate-500 mb-8 max-w-md">
+                A passionate B.Tech CSE student with expertise in Java
+                development, web technologies, and software engineering.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <a
+                  href="/resume.pdf"
+                  class="px-6 py-3 bg-primary-600 hover:bg-primary-700 rounded-full text-white font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-md"
+                >
+                  Download Resume
+                </a>
+              </div>
+            </div>
+            <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center z-10">
+              <div class="relative">
+                <img
+                  src="./me.jpg"
+                  alt="Dwarkaprasad Sulkiya"
+                  keywords="professional, portrait, software developer, male, indian"
+                  class="relative w-64 h-64 object-cover rounded-full border-4 border-primary-500 shadow-md"
+                />
+                <div
+                  class="absolute -bottom-4 -right-4 bg-white rounded-full p-3 border-2 border-primary-500 shadow-md transform hover:scale-110 transition-transform"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+            <div
+              class="absolute top-20 left-10 w-20 h-20 bg-indigo-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"
+            ></div>
+            <div
+              class="absolute bottom-20 right-10 w-32 h-32 bg-emerald-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float-delay"
+            ></div>
+            <div
+              class="absolute top-1/3 right-1/4 w-24 h-24 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float-slow"
+            ></div>
+          </div>
+        </header>
+        <section id="about" class="py-20 bg-white/70">
+          <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+              <div class="md:w-1/2">
+                <h2 class="text-3xl font-bold mb-6 relative inline-block">
+                  About Me
+                  <span
+                    class="absolute -bottom-2 left-0 w-1/2 h-1 bg-primary-500 rounded-full"
+                  ></span>
+                </h2>
+                <p class="text-slate-600 mb-4">
+                  Hello! I&#x27;m Dwarkaprasad , a final year B.Tech CSE student
+                  with a passion for creating elegant solutions to complex
+                  problems. I specialize in Java development, web technologies,
+                  and software engineering.
+                </p>
+                <p class="text-slate-600 mb-6">
+                  With a strong foundation in computer science fundamentals and
+                  hands-on experience in various technologies, I&#x27;m
+                  constantly exploring new tools and methodologies to enhance my
+                  skills.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-emerald-500"
+                      >school</span
+                    >
+                    <span class="text-slate-600">4th Year B.Tech CSE</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-500"
+                      >location_on</span
+                    >
+                    <span class="text-slate-600">Bhopal, India</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-indigo-500"
+                      >mail</span
+                    >
+                    <span class="text-slate-600">nikhilsulkiya@gmail.com</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-purple-500"
+                      >smartphone</span
+                    >
+                    <span class="text-slate-600">+91 7806080430</span>
+                  </div>
+                </div>
+                <div class="flex gap-4">
+                  <a
+                    href="https://www.linkedin.com/in/dwarkaprasad-sulkiya-02b9a927b/"
+                    class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 hover:bg-indigo-500 hover:text-white transition-colors duration-300"
+                  >
+                    <i class="fa-brands fa-linkedin"></i>
+                  </a>
+
+                  <a
+                    href="#"
+                    class="w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 hover:bg-red-500 hover:text-white transition-colors duration-300"
+                  >
+                    <span class="material-symbols-outlined text-sm">mail</span>
+                  </a>
+                </div>
+              </div>
+              <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold mb-6 relative inline-block">
+                  Technical Skills
+                  <span
+                    class="absolute -bottom-2 left-0 w-1/2 h-1 bg-primary-500 rounded-full"
+                  ></span>
+                </h3>
+                <div class="space-y-5">
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="font-medium text-slate-700">Java</span>
+                      <span class="text-blue-600">90%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5">
+                      <div
+                        class="bg-gradient-to-r from-blue-700 to-blue-300 h-2.5 rounded-full transition-all duration-500"
+                        style="width: 90%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="font-medium text-slate-700"
+                        >Web Development (HTML/CSS/JS)</span
+                      >
+                      <span class="text-indigo-600">85%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5">
+                      <div
+                        class="bg-gradient-to-r from-indigo-700 to-indigo-400 h-2.5 rounded-full transition-all duration-500"
+                        style="width: 85%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="font-medium text-slate-700">React.js</span>
+                      <span class="text-cyan-600">80%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5">
+                      <div
+                        class="bg-gradient-to-r from-cyan-700 to-cyan-400 h-2.5 rounded-full transition-all duration-500"
+                        style="width: 80%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="font-medium text-slate-700"
+                        >Node.js & Express</span
+                      >
+                      <span class="text-emerald-600">75%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5">
+                      <div
+                        class="bg-gradient-to-r from-emerald-700 to-emerald-400 h-2.5 rounded-full transition-all duration-500"
+                        style="width: 75%"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="font-medium text-slate-700"
+                        >SQL &amp; Databases</span
+                      >
+                      <span class="text-purple-600">85%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5">
+                      <div
+                        class="bg-gradient-to-r from-purple-600 to-purple-400 h-2.5 rounded-full"
+                        style="width: 85%"
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-1">
+                      <span class="font-medium text-slate-700"
+                        >Data Structures &amp; Algorithms</span
+                      >
+                      <span class="text-pink-600">80%</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5">
+                      <div
+                        class="bg-gradient-to-r from-pink-600 to-pink-400 h-2.5 rounded-full"
+                        style="width: 80%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="py-20 bg-slate-50">
+          <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+              <span class="relative inline-block">
+                Education &amp; Experience
+                <span
+                  class="absolute -bottom-2 left-1/4 w-1/2 h-1 bg-primary-500 rounded-full"
+                ></span>
+              </span>
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div
+                class="bg-white rounded-xl p-6 shadow-md border border-slate-200 hover:border-blue-300 transition-all duration-300 transform hover:-translate-y-1"
+              >
+                <h3 class="text-2xl font-bold mb-4 flex items-center">
+                  <span class="material-symbols-outlined text-blue-500 mr-2"
+                    >school</span
+                  >
+                  Education
+                </h3>
+                <div
+                  class="relative border-l-2 border-slate-200 pl-6 ml-3 space-y-8"
+                >
+                  <div class="relative">
+                    <div
+                      class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-blue-500 shadow-md"
+                    ></div>
+                    <div
+                      class="bg-slate-50 p-4 rounded-lg hover:bg-blue-50 transition-colors"
+                    >
+                      <h4 class="text-lg font-semibold text-blue-600">
+                        B.Tech in Computer Science Engineering
+                      </h4>
+                      <p class="text-slate-700">
+                        Sagar institude of science, Technology & Research
+                      </p>
+                      <p class="text-slate-500 text-sm">2022 - 2026</p>
+                      <p class="text-slate-700 mt-2">CGPA: 6.9/10</p>
+                    </div>
+                  </div>
+                  <div class="relative">
+                    <div
+                      class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-slate-400 shadow-md"
+                    ></div>
+                    <div
+                      class="bg-slate-50 p-4 rounded-lg hover:bg-slate-100 transition-colors"
+                    >
+                      <h4 class="text-lg font-semibold text-slate-700">
+                        Senior Secondary (XII)
+                      </h4>
+                      <p class="text-slate-700">
+                        Govt. Higher Secondary School, Excellence, Khairlanji
+                      </p>
+                      <p class="text-slate-500 text-sm">2022</p>
+                      <p class="text-slate-700 mt-2">Percentage: 72%</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="bg-white rounded-xl p-6 shadow-md border border-slate-200 hover:border-emerald-300 transition-all duration-300 transform hover:-translate-y-1"
+              >
+                <h3 class="text-2xl font-bold mb-4 flex items-center">
+                  <span class="material-symbols-outlined text-emerald-500 mr-2"
+                    >badge</span
+                  >
+                  Certificate
+                </h3>
+                <div
+                  class="relative border-l-2 border-slate-200 pl-6 ml-3 space-y-8"
+                >
+                  <div class="relative">
+                    <div
+                      class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-emerald-500 shadow-md"
+                    ></div>
+                    <div
+                      class="bg-slate-50 p-4 rounded-lg hover:bg-emerald-50 transition-colors"
+                    >
+                      <h4 class="text-lg font-semibold text-emerald-600">
+                        Cyber Security Essentials
+                      </h4>
+                      <p class="text-slate-700">CISCO Network Academy</p>
+                      <p class="text-slate-500 text-sm">May 2025</p>
+                      <p class="text-slate-700 mt-2">
+                        The Cisco Cybersecurity Essentials certificate provides
+                        foundational knowledge of cybersecurity principles,
+                        threats, and best practices to help protect networks and
+                        data.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="relative">
+                    <div
+                      class="absolute -left-[31px] top-0 w-6 h-6 rounded-full bg-slate-400 shadow-md"
+                    ></div>
+                    <div
+                      class="bg-slate-50 p-4 rounded-lg hover:bg-slate-100 transition-colors"
+                    >
+                      <h4 class="text-lg font-semibold text-slate-700">
+                        Python Essentials 1 and 2
+                      </h4>
+                      <p class="text-slate-700">CISCO Network Academy</p>
+                      <p class="text-slate-500 text-sm">May 2025</p>
+                      <p class="text-slate-700 mt-2">
+                        Cisco Python Essentials 1 & 2 Certificate provides a
+                        comprehensive introduction to Python programming
+                        language.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="projects" class="py-20 bg-white">
+          <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-12 text-center">
+              <span class="relative inline-block">
+                My Projects
+                <span
+                  class="absolute -bottom-2 left-1/4 w-1/2 h-1 bg-primary-500 rounded-full"
+                ></span>
+              </span>
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div
+                class="bg-white rounded-xl overflow-hidden shadow-md border border-slate-200 hover:border-pink-300 transition-all duration-300 transform hover:-translate-y-2 group"
+              >
+                <div class="relative h-48 overflow-hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=2070&amp;q=80"
+                    alt="Hospital Management System"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-pink-900/50 to-transparent opacity-70"
+                  ></div>
+                  <div class="absolute bottom-4 left-4">
+                    <span
+                      class="bg-pink-500 text-white text-xs px-2 py-1 rounded-full"
+                      >NodeJS</span
+                    >
+                    <span
+                      class="bg-slate-600 text-white text-xs px-2 py-1 rounded-full ml-2"
+                      >React</span
+                    >
+                  </div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-2 text-slate-800">
+                    Hospital Management System
+                  </h3>
+                  <p class="text-slate-600 mb-4 text-sm">
+                    A full-featured MERN stack Hospital Management System
+                    designed to streamline patient management, appointments,
+                    staff, and medical records through a modern web interface.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="bg-white rounded-xl overflow-hidden shadow-md border border-slate-200 hover:border-blue-300 transition-all duration-300 transform hover:-translate-y-2 group"
+              >
+                <div class="relative h-48 overflow-hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=2070&amp;q=80"
+                    alt="Student Job Portal"
+                    keywords="task management, productivity, web application"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-blue-900/50 to-transparent opacity-70"
+                  ></div>
+                  <div class="absolute bottom-4 left-4">
+                    <span
+                      class="bg-blue-500 text-white text-xs px-2 py-1 rounded-full"
+                      >React</span
+                    >
+                    <span
+                      class="bg-slate-600 text-white text-xs px-2 py-1 rounded-full ml-2"
+                      >Node.js</span
+                    >
+                  </div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-2 text-slate-800">
+                    Student Job Portal
+                  </h3>
+                  <p class="text-slate-600 mb-4 text-sm">
+                    A MERN stack-based Student Job Portal that connects students
+                    with job opportunities, internships, and recruiters through
+                    a dynamic and user-friendly platform.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="bg-white rounded-xl overflow-hidden shadow-md border border-slate-200 hover:border-emerald-300 transition-all duration-300 transform hover:-translate-y-2 group"
+              >
+                <div class="relative h-48 overflow-hidden">
+                  <img
+                    src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&amp;auto=format&amp;fit=crop&amp;w=2076&amp;q=80"
+                    alt="E-commerce Platform"
+                    keywords="weather, forecast, mobile application"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    class="absolute inset-0 bg-gradient-to-t from-emerald-900/50 to-transparent opacity-70"
+                  ></div>
+                  <div class="absolute bottom-4 left-4">
+                    <span
+                      class="bg-emerald-500 text-white text-xs px-2 py-1 rounded-full"
+                      >Java</span
+                    >
+                    <span
+                      class="bg-slate-600 text-white text-xs px-2 py-1 rounded-full ml-2"
+                      >Android</span
+                    >
+                  </div>
+                </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-bold mb-2 text-slate-800">
+                    E-Commerce Platform
+                  </h3>
+                  <p class="text-slate-600 mb-4 text-sm">
+                    A MERN stack-based E-commerce Platform offering seamless
+                    product browsing, secure checkout, and admin management for
+                    a complete online shopping experience.
+                  </p>
+                  <div class="flex justify-between items-center"></div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-12 text-center"></div>
+          </div>
+        </section>
+        <section id="contact" class="bg-slate-50"></section>
+      </div>
+    </div>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        content: ["./src/**/*.{html,js}"],
+        theme: {
+          name: "Bluewave",
+          fontFamily: {
+            sans: [
+              "Open Sans",
+              "ui-sans-serif",
+              "system-ui",
+              "sans-serif",
+              '"Apple Color Emoji"',
+              '"Segoe UI Emoji"',
+              '"Segoe UI Symbol"',
+              '"Noto Color Emoji"',
+            ],
+          },
+          extend: {
+            fontFamily: {
+              title: [
+                "Lato",
+                "ui-sans-serif",
+                "system-ui",
+                "sans-serif",
+                '"Apple Color Emoji"',
+                '"Segoe UI Emoji"',
+                '"Segoe UI Symbol"',
+                '"Noto Color Emoji"',
+              ],
+              body: [
+                "Open Sans",
+                "ui-sans-serif",
+                "system-ui",
+                "sans-serif",
+                '"Apple Color Emoji"',
+                '"Segoe UI Emoji"',
+                '"Segoe UI Symbol"',
+                '"Noto Color Emoji"',
+              ],
+            },
+            colors: {
+              neutral: {
+                50: "#f7f7f7",
+                100: "#eeeeee",
+                200: "#e0e0e0",
+                300: "#cacaca",
+                400: "#b1b1b1",
+                500: "#999999",
+                600: "#7f7f7f",
+                700: "#676767",
+                800: "#545454",
+                900: "#464646",
+                950: "#282828",
+              },
+              primary: {
+                50: "#f3f1ff",
+                100: "#e9e5ff",
+                200: "#d5cfff",
+                300: "#b7a9ff",
+                400: "#9478ff",
+                500: "#7341ff",
+                600: "#631bff",
+                700: "#611bf8",
+                800: "#4607d0",
+                900: "#3c08aa",
+                950: "#220174",
+                DEFAULT: "#611bf8",
+              },
+            },
+          },
+          fontSize: {
+            xs: ["12px", { lineHeight: "19.200000000000003px" }],
+            sm: ["14px", { lineHeight: "21px" }],
+            base: ["16px", { lineHeight: "25.6px" }],
+            lg: ["18px", { lineHeight: "27px" }],
+            xl: ["20px", { lineHeight: "28px" }],
+            "2xl": ["24px", { lineHeight: "31.200000000000003px" }],
+            "3xl": ["30px", { lineHeight: "36px" }],
+            "4xl": ["36px", { lineHeight: "41.4px" }],
+            "5xl": ["48px", { lineHeight: "52.800000000000004px" }],
+            "6xl": ["60px", { lineHeight: "66px" }],
+            "7xl": ["72px", { lineHeight: "75.60000000000001px" }],
+            "8xl": ["96px", { lineHeight: "100.80000000000001px" }],
+            "9xl": ["128px", { lineHeight: "134.4px" }],
+          },
+          borderRadius: {
+            none: "0px",
+            sm: "6px",
+            DEFAULT: "12px",
+            md: "18px",
+            lg: "24px",
+            xl: "36px",
+            "2xl": "48px",
+            "3xl": "72px",
+            full: "9999px",
+          },
+          spacing: {
+            0: "0px",
+            1: "4px",
+            2: "8px",
+            3: "12px",
+            4: "16px",
+            5: "20px",
+            6: "24px",
+            7: "28px",
+            8: "32px",
+            9: "36px",
+            10: "40px",
+            11: "44px",
+            12: "48px",
+            14: "56px",
+            16: "64px",
+            20: "80px",
+            24: "96px",
+            28: "112px",
+            32: "128px",
+            36: "144px",
+            40: "160px",
+            44: "176px",
+            48: "192px",
+            52: "208px",
+            56: "224px",
+            60: "240px",
+            64: "256px",
+            72: "288px",
+            80: "320px",
+            96: "384px",
+            px: "1px",
+            0.5: "2px",
+            1.5: "6px",
+            2.5: "10px",
+            3.5: "14px",
+          },
+        },
+        plugins: [],
+        important: "#portfolio",
+      };
+    </script>
+    <div class="myCustomClass">&copy; 2025 All Right Reserved.</div>
+    <style>
+      .myCustomClass {
+        background-color: #f3f4f6;
+        text-align: center;
+        padding: 10px 0;
+      }
+    </style>
+  </body>
+</html>
